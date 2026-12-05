@@ -9802,7 +9802,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>38
-{'Kayanga, Mitooma, Western Region, Uganda', 'Nabitovu, Iganga, Uganda', 'Bubago, Kamuli, Uganda', 'Busowobi Central, Iganga, Uganda', 'Bukoteka, Bugweri, Uganda', 'Bunyama, Kagoonya, Bujumba, Kalangala, Uganda', 'Buseyi, Iganga, Uganda', 'Lubaale, Lwemiyaga, Sembabule, Uganda', 'Matovu, Bugweri, Uganda', 'Nakalama, Iganga, Uganda'}
+{'Bunyama, Kagoonya, Bujumba, Kalangala, Uganda', 'Matovu, Bugweri, Uganda', 'Nakalama, Iganga, Uganda', 'Bubago, Kamuli, Uganda', 'Buseyi, Iganga, Uganda', 'Kayanga, Mitooma, Western Region, Uganda', 'Busowobi Central, Iganga, Uganda', 'Lubaale, Lwemiyaga, Sembabule, Uganda', 'Bukoteka, Bugweri, Uganda', 'Nabitovu, Iganga, Uganda'}
 </pre>
 </div>
 </div>
@@ -10045,7 +10045,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>38
-{'Kayanga, Mitooma, Western Region, Uganda', 'Nabitovu, Iganga, Uganda', 'Bubago, Kamuli, Uganda', 'Busowobi Central, Iganga, Uganda', 'Bukoteka, Bugweri, Uganda', 'Bunyama, Kagoonya, Bujumba, Kalangala, Uganda', 'Buseyi, Iganga, Uganda', 'Lubaale, Lwemiyaga, Sembabule, Uganda', 'Matovu, Bugweri, Uganda', 'Nakalama, Iganga, Uganda'}
+{'Bunyama, Kagoonya, Bujumba, Kalangala, Uganda', 'Matovu, Bugweri, Uganda', 'Nakalama, Iganga, Uganda', 'Bubago, Kamuli, Uganda', 'Buseyi, Iganga, Uganda', 'Kayanga, Mitooma, Western Region, Uganda', 'Busowobi Central, Iganga, Uganda', 'Lubaale, Lwemiyaga, Sembabule, Uganda', 'Bukoteka, Bugweri, Uganda', 'Nabitovu, Iganga, Uganda'}
 </pre>
 </div>
 </div>
@@ -10488,6 +10488,7 @@ set()
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">GroupKFold</span><span class="p">,</span> <span class="n">cross_validate</span>
+
 <span class="n">cv</span> <span class="o">=</span> <span class="n">GroupKFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">cw</span> <span class="ow">in</span> <span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="s1">'balanced'</span><span class="p">]:</span>
     <span class="n">m</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">class_weight</span><span class="o">=</span><span class="n">cw</span><span class="p">))</span>
@@ -10560,15 +10561,258 @@ balanced {'test_accuracy': np.float64(0.695), 'test_f1': np.float64(0.715), 'tes
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ccd42e6d-e984-4159-b43b-6cdb5620fcf0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=34b6d811-dbd5-4b2d-a1ce-d4ae9e6bc5a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [58]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [49]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Tune Gradient Boosting with grid search, holding out whole locations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">GridSearchCV</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">GradientBoostingClassifier</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'n_estimators'</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">],</span> <span class="s1">'max_depth'</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="s1">'learning_rate'</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]}</span>
+<span class="n">gs</span> <span class="o">=</span> <span class="n">GridSearchCV</span><span class="p">(</span><span class="n">GradientBoostingClassifier</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span> <span class="n">grid</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s1">'roc_auc'</span><span class="p">)</span>
+<span class="n">gs</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="n">groups</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gs</span><span class="o">.</span><span class="n">best_params_</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">gs</span><span class="o">.</span><span class="n">best_score_</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>{'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 100} 0.819
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=d6667229-871f-4c3a-b52b-57b05eed9ad2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [50]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">GradientBoostingClassifier</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f1a01d7e-72a2-4328-880d-a2b6aff9b220">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [51]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1">#  Compare many models with the same location-held-out validation</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">DecisionTreeClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span><span class="p">,</span> <span class="n">ExtraTreesClassifier</span><span class="p">,</span> <span class="n">GradientBoostingClassifier</span><span class="p">,</span> <span class="n">AdaBoostClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">KNeighborsClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.naive_bayes</span><span class="w"> </span><span class="kn">import</span> <span class="n">GaussianNB</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.svm</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVC</span>
+<span class="n">models</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'Logistic Regression'</span><span class="p">:</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">)),</span>
+    <span class="s1">'Decision Tree'</span><span class="p">:</span> <span class="n">DecisionTreeClassifier</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span>
+    <span class="s1">'Random Forest'</span><span class="p">:</span> <span class="n">RandomForestClassifier</span><span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span>
+    <span class="s1">'Extra Trees'</span><span class="p">:</span> <span class="n">ExtraTreesClassifier</span><span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span>
+    <span class="s1">'Gradient Boosting'</span><span class="p">:</span> <span class="n">GradientBoostingClassifier</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span>
+    <span class="s1">'AdaBoost'</span><span class="p">:</span> <span class="n">AdaBoostClassifier</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span>
+    <span class="s1">'KNN'</span><span class="p">:</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">KNeighborsClassifier</span><span class="p">()),</span>
+    <span class="s1">'Naive Bayes'</span><span class="p">:</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">GaussianNB</span><span class="p">()),</span>
+    <span class="s1">'SVM'</span><span class="p">:</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">SVC</span><span class="p">()),</span>
+<span class="p">}</span>
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">models</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">cross_validate</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="n">groups</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="p">[</span><span class="s1">'accuracy'</span><span class="p">,</span> <span class="s1">'f1'</span><span class="p">,</span> <span class="s1">'roc_auc'</span><span class="p">,</span> <span class="s1">'balanced_accuracy'</span><span class="p">,</span> <span class="s1">'f1_macro'</span><span class="p">])</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">'model'</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="n">k</span><span class="p">[</span><span class="mi">5</span><span class="p">:]:</span> <span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'test_'</span><span class="p">)}})</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'roc_auc'</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">results</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[51]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th>model</th>
+<th>accuracy</th>
+<th>f1</th>
+<th>roc_auc</th>
+<th>balanced_accuracy</th>
+<th>f1_macro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>4</th>
+<td>Gradient Boosting</td>
+<td>0.742</td>
+<td>0.807</td>
+<td>0.814</td>
+<td>0.705</td>
+<td>0.709</td>
+</tr>
+<tr>
+<th>0</th>
+<td>Logistic Regression</td>
+<td>0.742</td>
+<td>0.807</td>
+<td>0.810</td>
+<td>0.704</td>
+<td>0.709</td>
+</tr>
+<tr>
+<th>5</th>
+<td>AdaBoost</td>
+<td>0.736</td>
+<td>0.804</td>
+<td>0.810</td>
+<td>0.693</td>
+<td>0.698</td>
+</tr>
+<tr>
+<th>7</th>
+<td>Naive Bayes</td>
+<td>0.728</td>
+<td>0.784</td>
+<td>0.805</td>
+<td>0.714</td>
+<td>0.708</td>
+</tr>
+<tr>
+<th>1</th>
+<td>Decision Tree</td>
+<td>0.735</td>
+<td>0.797</td>
+<td>0.804</td>
+<td>0.707</td>
+<td>0.707</td>
+</tr>
+<tr>
+<th>2</th>
+<td>Random Forest</td>
+<td>0.722</td>
+<td>0.786</td>
+<td>0.798</td>
+<td>0.697</td>
+<td>0.696</td>
+</tr>
+<tr>
+<th>3</th>
+<td>Extra Trees</td>
+<td>0.726</td>
+<td>0.786</td>
+<td>0.794</td>
+<td>0.706</td>
+<td>0.703</td>
+</tr>
+<tr>
+<th>8</th>
+<td>SVM</td>
+<td>0.741</td>
+<td>0.800</td>
+<td>0.794</td>
+<td>0.716</td>
+<td>0.715</td>
+</tr>
+<tr>
+<th>6</th>
+<td>KNN</td>
+<td>0.709</td>
+<td>0.778</td>
+<td>0.763</td>
+<td>0.676</td>
+<td>0.677</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6d8b6e8f-0f56-4073-917b-8ac74fc6cc80">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Results">Results<a class="anchor-link" href="#Results">¶</a></h3><table>
+<thead>
+<tr>
+<th></th>
+<th>Range across the nine models</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>0.704 to 0.742</td>
+</tr>
+<tr>
+<td>ROC-AUC</td>
+<td>0.763 to 0.814</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pattern:</strong></p>
+<ul>
+<li>Every model beats the baselines (0.65 accuracy, 0.5 ROC-AUC), so the features carry real signal even on locations the model has not seen.</li>
+<li>The top models are very close. Gradient Boosting has the highest ROC-AUC (0.814), followed by Logistic Regression and AdaBoost (0.810 each) and Naive Bayes (0.805). Differences of this size may be within the fold-to-fold variation, which was not measured, so no single model is declared best yet.</li>
+<li>A plain Logistic Regression matches Gradient Boosting on accuracy (0.742) and F1 (0.807). This suggests the engineered features (age groups, the 2018 flag and the interaction) carry most of the signal, and that more complex models add little.</li>
+<li>KNN is the weakest (ROC-AUC 0.763, balanced accuracy 0.676). It depends on similar rows being close together, which works badly when validation places are new.</li>
+<li>Ranking changes slightly when both classes are weighted equally: SVM has the best balanced accuracy (0.716) and macro F1 (0.715), and Naive Bayes is second on balanced accuracy (0.714).</li>
+</ul>
+<p><strong>Meaning for the problem:</strong> a model can separate climate-sensitive from other deaths reasonably well (ROC-AUC about 0.8), but about one in four deaths is still misclassified, and the choice between models matters less than the features used. <strong>Caution:</strong> the 2018 cut-off was chosen using all the training data, so these validation scores are probably slightly optimistic.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9fed8a02-3c7d-4b48-88d3-4a786bba1954">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [52]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Compare models again with mean and spread of ROC-AUC across the 5 folds</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">GradientBoostingClassifier</span>
 <span class="n">models</span><span class="p">[</span><span class="s1">'Gradient Boosting (tuned)'</span><span class="p">]</span> <span class="o">=</span> <span class="n">GradientBoostingClassifier</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="o">**</span><span class="n">gs</span><span class="o">.</span><span class="n">best_params_</span><span class="p">)</span>
 <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">models</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -10585,7 +10829,7 @@ balanced {'test_accuracy': np.float64(0.695), 'test_f1': np.float64(0.715), 'tes
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[58]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[52]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -10711,207 +10955,12 @@ balanced {'test_accuracy': np.float64(0.695), 'test_f1': np.float64(0.715), 'tes
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ce1d5579-6f6a-4dd0-9aa4-008ed41be22a">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [49]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Compare many models with the same location-held-out validation</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">DecisionTreeClassifier</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span><span class="p">,</span> <span class="n">ExtraTreesClassifier</span><span class="p">,</span> <span class="n">GradientBoostingClassifier</span><span class="p">,</span> <span class="n">AdaBoostClassifier</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">KNeighborsClassifier</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.naive_bayes</span><span class="w"> </span><span class="kn">import</span> <span class="n">GaussianNB</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.svm</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVC</span>
-<span class="n">models</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">'Logistic Regression'</span><span class="p">:</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">)),</span>
-    <span class="s1">'Decision Tree'</span><span class="p">:</span> <span class="n">DecisionTreeClassifier</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span>
-    <span class="s1">'Random Forest'</span><span class="p">:</span> <span class="n">RandomForestClassifier</span><span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span>
-    <span class="s1">'Extra Trees'</span><span class="p">:</span> <span class="n">ExtraTreesClassifier</span><span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span>
-    <span class="s1">'Gradient Boosting'</span><span class="p">:</span> <span class="n">GradientBoostingClassifier</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span>
-    <span class="s1">'AdaBoost'</span><span class="p">:</span> <span class="n">AdaBoostClassifier</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span>
-    <span class="s1">'KNN'</span><span class="p">:</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">KNeighborsClassifier</span><span class="p">()),</span>
-    <span class="s1">'Naive Bayes'</span><span class="p">:</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">GaussianNB</span><span class="p">()),</span>
-    <span class="s1">'SVM'</span><span class="p">:</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">SVC</span><span class="p">()),</span>
-<span class="p">}</span>
-<span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
-<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">models</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="n">s</span> <span class="o">=</span> <span class="n">cross_validate</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="n">groups</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="p">[</span><span class="s1">'accuracy'</span><span class="p">,</span> <span class="s1">'f1'</span><span class="p">,</span> <span class="s1">'roc_auc'</span><span class="p">,</span> <span class="s1">'balanced_accuracy'</span><span class="p">,</span> <span class="s1">'f1_macro'</span><span class="p">])</span>
-    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">'model'</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="n">k</span><span class="p">[</span><span class="mi">5</span><span class="p">:]:</span> <span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'test_'</span><span class="p">)}})</span>
-<span class="n">results</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'roc_auc'</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="n">results</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[49]:</div>
-<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
-<div>
-<style scoped="">
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-<thead>
-<tr style="text-align: right;">
-<th></th>
-<th>model</th>
-<th>accuracy</th>
-<th>f1</th>
-<th>roc_auc</th>
-<th>balanced_accuracy</th>
-<th>f1_macro</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th>4</th>
-<td>Gradient Boosting</td>
-<td>0.742</td>
-<td>0.807</td>
-<td>0.814</td>
-<td>0.705</td>
-<td>0.709</td>
-</tr>
-<tr>
-<th>0</th>
-<td>Logistic Regression</td>
-<td>0.742</td>
-<td>0.807</td>
-<td>0.810</td>
-<td>0.704</td>
-<td>0.709</td>
-</tr>
-<tr>
-<th>5</th>
-<td>AdaBoost</td>
-<td>0.736</td>
-<td>0.804</td>
-<td>0.810</td>
-<td>0.693</td>
-<td>0.698</td>
-</tr>
-<tr>
-<th>7</th>
-<td>Naive Bayes</td>
-<td>0.728</td>
-<td>0.784</td>
-<td>0.805</td>
-<td>0.714</td>
-<td>0.708</td>
-</tr>
-<tr>
-<th>1</th>
-<td>Decision Tree</td>
-<td>0.735</td>
-<td>0.797</td>
-<td>0.804</td>
-<td>0.707</td>
-<td>0.707</td>
-</tr>
-<tr>
-<th>2</th>
-<td>Random Forest</td>
-<td>0.722</td>
-<td>0.786</td>
-<td>0.798</td>
-<td>0.697</td>
-<td>0.696</td>
-</tr>
-<tr>
-<th>3</th>
-<td>Extra Trees</td>
-<td>0.726</td>
-<td>0.786</td>
-<td>0.794</td>
-<td>0.706</td>
-<td>0.703</td>
-</tr>
-<tr>
-<th>8</th>
-<td>SVM</td>
-<td>0.741</td>
-<td>0.800</td>
-<td>0.794</td>
-<td>0.716</td>
-<td>0.715</td>
-</tr>
-<tr>
-<th>6</th>
-<td>KNN</td>
-<td>0.709</td>
-<td>0.778</td>
-<td>0.763</td>
-<td>0.676</td>
-<td>0.677</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=03b85d30-d7bd-4e99-bbe0-fe1022d80f52">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Results">Results<a class="anchor-link" href="#Results">¶</a></h3><table>
-<thead>
-<tr>
-<th></th>
-<th>Range across the nine models</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Accuracy</td>
-<td>0.709 to 0.742</td>
-</tr>
-<tr>
-<td>ROC-AUC</td>
-<td>0.763 to 0.814</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Pattern:</strong></p>
-<ul>
-<li>Every model beats the baselines (0.65 accuracy, 0.5 ROC-AUC), so the features carry real signal even on locations the model has not seen.</li>
-<li>The top models are very close. Gradient Boosting has the highest ROC-AUC (0.814), followed by Logistic Regression and AdaBoost (0.810 each) and Naive Bayes (0.805). Differences of this size may be within the fold-to-fold variation, which was not measured, so no single model is declared best yet.</li>
-<li>A plain Logistic Regression matches Gradient Boosting on accuracy (0.742) and F1 (0.807). This suggests the engineered features (age groups, the 2018 flag and the interaction) carry most of the signal, and that more complex models add little.</li>
-<li>KNN is the weakest (ROC-AUC 0.763, balanced accuracy 0.676). It depends on similar rows being close together, which works badly when validation places are new.</li>
-<li>Ranking changes slightly when both classes are weighted equally: SVM has the best balanced accuracy (0.716) and macro F1 (0.715), and Naive Bayes is second on balanced accuracy (0.714).</li>
-</ul>
-<p><strong>Meaning for the problem:</strong> a model can separate climate-sensitive from other deaths reasonably well (ROC-AUC about 0.8), but about one in four deaths is still misclassified, and the choice between models matters less than the features used. <strong>Caution:</strong> the 2018 cut-off was chosen using all the training data, so these validation scores are probably slightly optimistic.</p>
-</div>
-</div>
-</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=41d0b13c-ce43-4b33-983b-e0ae07ba6da8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [50]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [53]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Test feature sets: without coordinates, with coordinates, and without age features</span>
@@ -10966,7 +11015,7 @@ without age features | Logistic Regression | 0.604 0.513
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [51]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [54]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># How much do other features add on top of age? (Gradient Boosting)</span>
@@ -11036,34 +11085,16 @@ all features | 0.814 0.705
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=92457f8c-085a-495e-ba39-451f7a49c76b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=92457f8c-085a-495e-ba39-451f7a49c76b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [52]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Tune Gradient Boosting with grid search, holding out whole locations</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">GridSearchCV</span>
-<span class="n">grid</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'n_estimators'</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">],</span> <span class="s1">'max_depth'</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="s1">'learning_rate'</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]}</span>
-<span class="n">gs</span> <span class="o">=</span> <span class="n">GridSearchCV</span><span class="p">(</span><span class="n">GradientBoostingClassifier</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">),</span> <span class="n">grid</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="n">cv</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s1">'roc_auc'</span><span class="p">)</span>
-<span class="n">gs</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">groups</span><span class="o">=</span><span class="n">groups</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">gs</span><span class="o">.</span><span class="n">best_params_</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">gs</span><span class="o">.</span><span class="n">best_score_</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<div class="highlight hl-ipython3"><pre><span></span> 
 </pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>{'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 100} 0.819
-</pre>
 </div>
 </div>
 </div>
@@ -11086,7 +11117,7 @@ all features | 0.814 0.705
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [53]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [55]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Out-of-fold predictions from the tuned model, holding out whole locations</span>
@@ -11130,7 +11161,7 @@ weighted avg       0.74      0.75      0.74      3146
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [54]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [56]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Compare decision thresholds to handle the class imbalance</span>
@@ -11165,7 +11196,7 @@ weighted avg       0.74      0.75      0.74      3146
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [55]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [57]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Fit the tuned model on all training data and show feature importance</span>
@@ -11181,7 +11212,7 @@ weighted avg       0.74      0.75      0.74      3146
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[55]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[57]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>age                0.647
 young_post_2017    0.159
@@ -11316,7 +11347,7 @@ dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [56]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [58]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Predict the test file with the tuned model at threshold 0.6 and save the predictions</span>
