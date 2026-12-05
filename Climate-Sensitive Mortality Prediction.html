@@ -9802,7 +9802,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>38
-{'Bunyama, Kagoonya, Bujumba, Kalangala, Uganda', 'Matovu, Bugweri, Uganda', 'Nakalama, Iganga, Uganda', 'Bubago, Kamuli, Uganda', 'Buseyi, Iganga, Uganda', 'Kayanga, Mitooma, Western Region, Uganda', 'Busowobi Central, Iganga, Uganda', 'Lubaale, Lwemiyaga, Sembabule, Uganda', 'Bukoteka, Bugweri, Uganda', 'Nabitovu, Iganga, Uganda'}
+{'Bubago, Kamuli, Uganda', 'Buseyi, Iganga, Uganda', 'Bukoteka, Bugweri, Uganda', 'Busowobi Central, Iganga, Uganda', 'Lubaale, Lwemiyaga, Sembabule, Uganda', 'Nakalama, Iganga, Uganda', 'Matovu, Bugweri, Uganda', 'Bunyama, Kagoonya, Bujumba, Kalangala, Uganda', 'Kayanga, Mitooma, Western Region, Uganda', 'Nabitovu, Iganga, Uganda'}
 </pre>
 </div>
 </div>
@@ -10045,7 +10045,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>38
-{'Bunyama, Kagoonya, Bujumba, Kalangala, Uganda', 'Matovu, Bugweri, Uganda', 'Nakalama, Iganga, Uganda', 'Bubago, Kamuli, Uganda', 'Buseyi, Iganga, Uganda', 'Kayanga, Mitooma, Western Region, Uganda', 'Busowobi Central, Iganga, Uganda', 'Lubaale, Lwemiyaga, Sembabule, Uganda', 'Bukoteka, Bugweri, Uganda', 'Nabitovu, Iganga, Uganda'}
+{'Bubago, Kamuli, Uganda', 'Buseyi, Iganga, Uganda', 'Bukoteka, Bugweri, Uganda', 'Busowobi Central, Iganga, Uganda', 'Lubaale, Lwemiyaga, Sembabule, Uganda', 'Nakalama, Iganga, Uganda', 'Matovu, Bugweri, Uganda', 'Bunyama, Kagoonya, Bujumba, Kalangala, Uganda', 'Kayanga, Mitooma, Western Region, Uganda', 'Nabitovu, Iganga, Uganda'}
 </pre>
 </div>
 </div>
@@ -10537,8 +10537,8 @@ balanced {'test_accuracy': np.float64(0.695), 'test_f1': np.float64(0.715), 'tes
 <p><strong>Models:</strong> Logistic Regression, Decision Tree, Random Forest, Extra Trees, Gradient Boosting, AdaBoost, K-Nearest Neighbours, Naive Bayes and Support Vector Machine. They cover linear, tree-based, boosting, distance-based and probability-based approaches.</p>
 <p><strong>Method:</strong> every model uses the same 15 features and the same 5-fold GroupKFold validation, which holds out whole locations because most test locations are not in train. Models that are sensitive to scale (Logistic Regression, KNN, Naive Bayes, SVM) are standardised inside a pipeline; tree-based models are not. Settings are mostly defaults at this stage, with <code>max_depth=5</code> for the decision tree and 200 trees for Random Forest and Extra Trees. Tuning comes later.</p>
 <p><strong>Metrics:</strong> accuracy, F1 (class 1), ROC-AUC, balanced accuracy and macro F1. Always predicting "climate-sensitive" gives 0.65 accuracy, and random guessing gives 0.5 ROC-AUC, so those are the baselines to beat.</p>
-<p><strong>Why each model:</strong>
-<strong>Logistic Regression</strong> (Hosmer et al., 2013) models the probability of a yes/no outcome from a weighted combination of the features, and its coefficients can be interpreted. The book covers its use for binary outcomes, with a focus on health applications, which matches this project. It cannot find interactions by itself, so the engineered features (the 2018 flag and young-child interaction) matter for it. It is also the baseline for comparison. Result: ROC-AUC 0.810, and equal to Gradient Boosting on accuracy (0.742).</p>
+<p><strong>Why each model:</strong></p>
+<p><strong>Logistic Regression</strong> (Hosmer et al., 2013) models the probability of a yes/no outcome from a weighted combination of the features, and its coefficients can be interpreted. The book covers its use for binary outcomes, with a focus on health applications, which matches this project. It cannot find interactions by itself, so the engineered features (the 2018 flag and young-child interaction) matter for it. It is also the baseline for comparison. Result: ROC-AUC 0.810, and equal to Gradient Boosting on accuracy (0.742).</p>
 <p><strong>Decision Tree</strong> (Breiman et al., 1984) repeatedly splits the data in two on the feature that separates the classes best, then prunes the tree using cross-validation. The result can be read as plain rules, such as "age 5 or under and year before 2018", which suits explaining the age and year patterns. Depth is limited to 5 to stop it memorising the training data. Result: ROC-AUC 0.804.</p>
 <p><strong>Naive Bayes</strong> (Domingos &amp; Pazzani, 1997) multiplies the probability of each feature given the class, assuming the features are independent. The paper shows it can classify well even when that assumption is clearly violated, and that it can beat more powerful classifiers on training sets of common size. Several features here are strongly related (average and maximum temperature correlate at 0.92), so it tests that claim. Result: ROC-AUC 0.805, and the second-best balanced accuracy (0.714).</p>
 <p><strong>Random Forest</strong> (Breiman, 2001) averages many trees, each grown on a random sample of the data with a random subset of features at each split. The paper shows the forest's error depends on how strong the individual trees are and how correlated they are, so randomness lowers the correlation. It handles a mix of numeric and 0/1 features without scaling and can capture the age-by-year interaction. Result: ROC-AUC 0.798.</p>
@@ -10945,13 +10945,14 @@ balanced {'test_accuracy': np.float64(0.695), 'test_f1': np.float64(0.715), 'tes
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=90e27407-8623-43a1-99a6-435f0a979026">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31c3d224-ba0b-41ef-964f-3d6557d51db2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Fairness-and-limits-of-the-comparison">Fairness and limits of the comparison<a class="anchor-link" href="#Fairness-and-limits-of-the-comparison">¶</a></h3><p>All models used the same 15 features and the same 5 location-held-out folds. Only Gradient Boosting was tuned; the others used default or lightly set parameters, so the comparison slightly favours it. The spread across folds (std) is shown above: differences between models smaller than this spread should not be read as real. The scores are also slightly optimistic, because the 2018 cut-off, the feature set, the tuning settings and the threshold were all chosen using the same training data, and no labelled hold-out set was available.</p>
+<h3 id="Spread-across-folds">Spread across folds<a class="anchor-link" href="#Spread-across-folds">¶</a></h3><p><strong>Pattern:</strong> the standard deviation of ROC-AUC across the 5 folds is 0.009 to 0.026, as large as the gaps between most of the top models. The five best models (tuned and default Gradient Boosting, AdaBoost, Logistic Regression and Naive Bayes) lie within 0.014 of each other, and their fold ranges overlap heavily (for example 0.804-0.830 for tuned Gradient Boosting and 0.788-0.833 for Logistic Regression). The tuning gain (0.814 to 0.819) is smaller than the fold-to-fold std of 0.010. KNN is last (0.763); its best fold (0.802) is about the same as the worst folds of Gradient Boosting (0.802-0.804).</p>
+<p><strong>Meaning:</strong> none of the top five models can be declared better than the others from these results. Tuned Gradient Boosting has the highest mean and one of the smallest spreads, so it is used as the final model, but a plain Logistic Regression performs equivalently within the noise and is far easier to explain. All models were scored on the same folds, so differences between them may be somewhat more precise than the std suggests; a paired comparison was not done. The tuned score is slightly optimistic, because the best of 12 settings was chosen on the same folds.</p>
 </div>
 </div>
 </div>
