@@ -9802,7 +9802,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>38
-{'Bubago, Kamuli, Uganda', 'Buseyi, Iganga, Uganda', 'Bukoteka, Bugweri, Uganda', 'Busowobi Central, Iganga, Uganda', 'Lubaale, Lwemiyaga, Sembabule, Uganda', 'Nakalama, Iganga, Uganda', 'Matovu, Bugweri, Uganda', 'Bunyama, Kagoonya, Bujumba, Kalangala, Uganda', 'Kayanga, Mitooma, Western Region, Uganda', 'Nabitovu, Iganga, Uganda'}
+{'Lubaale, Lwemiyaga, Sembabule, Uganda', 'Bunyama, Kagoonya, Bujumba, Kalangala, Uganda', 'Buseyi, Iganga, Uganda', 'Busowobi Central, Iganga, Uganda', 'Kayanga, Mitooma, Western Region, Uganda', 'Matovu, Bugweri, Uganda', 'Nakalama, Iganga, Uganda', 'Nabitovu, Iganga, Uganda', 'Bukoteka, Bugweri, Uganda', 'Bubago, Kamuli, Uganda'}
 </pre>
 </div>
 </div>
@@ -10045,7 +10045,7 @@ Name: count, dtype: int64</pre>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>38
-{'Bubago, Kamuli, Uganda', 'Buseyi, Iganga, Uganda', 'Bukoteka, Bugweri, Uganda', 'Busowobi Central, Iganga, Uganda', 'Lubaale, Lwemiyaga, Sembabule, Uganda', 'Nakalama, Iganga, Uganda', 'Matovu, Bugweri, Uganda', 'Bunyama, Kagoonya, Bujumba, Kalangala, Uganda', 'Kayanga, Mitooma, Western Region, Uganda', 'Nabitovu, Iganga, Uganda'}
+{'Lubaale, Lwemiyaga, Sembabule, Uganda', 'Bunyama, Kagoonya, Bujumba, Kalangala, Uganda', 'Buseyi, Iganga, Uganda', 'Busowobi Central, Iganga, Uganda', 'Kayanga, Mitooma, Western Region, Uganda', 'Matovu, Bugweri, Uganda', 'Nakalama, Iganga, Uganda', 'Nabitovu, Iganga, Uganda', 'Bukoteka, Bugweri, Uganda', 'Bubago, Kamuli, Uganda'}
 </pre>
 </div>
 </div>
@@ -11374,7 +11374,23 @@ dtype: float64</pre>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=88c971ab-0b3f-4adc-8618-0183e1418ee0">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=88c971ab-0b3f-4adc-8618-0183e1418ee0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="What-is-unique-about-this-project">What is unique about this project<a class="anchor-link" href="#What-is-unique-about-this-project">¶</a></h2><ol>
+<li>The test file is almost entirely in places the model never saw: 97.5% of its rows, with 17% lying outside the training coordinate range. Validation therefore held out whole locations, and location names were not used as a feature.</li>
+<li>The label changed after 2017. Among children aged 0-5, the share of climate-sensitive deaths fell from about 95% before 2018 to about 60% from 2018. Age mix does not explain it, and the data does not say why.</li>
+<li>Age and year, with their interaction, carry almost all of the signal. The same-day temperature and rainfall columns add nothing detectable once those are known.</li>
+<li>The extra climate features described in the data dictionary were not provided, so any effect of lagged climate is untested.</li>
+</ol>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=2b7d34a4-f388-4b24-8ea3-b3bef1b90bf9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
